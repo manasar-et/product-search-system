@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Search System</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Product Search System</h1>
+
+    <form method="POST">
+
+        <input
+            type="text"
+            name="product"
+            placeholder="Enter Product Name"
+            required>
+
+        <button type="submit">
+            Search
+        </button>
+
+    </form>
+
+  {% if result %}
+
+    <p>
+        You searched for:
+        <strong>{{ search_term }}</strong>
+    </p>
+
+    {% if result == "NOT_FOUND" %}
+
+        <p class="notfound">
+            Product Not Found
+        </p>
+
+        {% else %}
+
+            <div class="card">
+
+                <h3>{{ result.name }}</h3>
+
+                <p>ID: {{ result.id }}</p>
+
+                <p>Price: ₹{{ result.price }}</p>
+
+            </div>
+
+        {% endif %}
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
