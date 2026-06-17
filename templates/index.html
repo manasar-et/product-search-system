@@ -25,19 +25,22 @@
         </button>
 
     </form>
+<div class="available-products">
+    <h3>Category</h3>
+    <p>Electronic Products</p>
+</div>
+    {% if result %}
 
-  {% if result %}
-
-    <p>
-        You searched for:
-        <strong>{{ search_term }}</strong>
-    </p>
-
-    {% if result == "NOT_FOUND" %}
-
-        <p class="notfound">
-            Product Not Found
+        <p>
+            You searched for:
+            <strong>{{ search_term }}</strong>
         </p>
+
+        {% if result == "NOT_FOUND" %}
+
+            <p class="notfound">
+                Product Not Found
+            </p>
 
         {% else %}
 
